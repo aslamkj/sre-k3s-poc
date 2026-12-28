@@ -17,3 +17,7 @@ On December 28, 2026, the single k3s node reported Ready. The frontend deploymen
 The monitoring operator, kube-state-metrics, Alertmanager and Promtail were ready. Grafana, Loki, Prometheus and node-exporter were not fully ready. Helm reported the releases as deployed, which does not establish workload readiness.
 
 Live simulation results and GitHub Actions deployment results remain unverified. Raw evidence files have not been independently validated.
+
+## Follow-up endpoint check
+
+The API, Prometheus, Grafana and Loki service health requests all returned ServiceUnavailable with no available endpoints. The latest workload listing also showed PostgreSQL unready. The deployment cannot be marked healthy on this evidence.

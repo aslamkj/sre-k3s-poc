@@ -1,0 +1,60 @@
+Namespace:        taskpulse
+Priority:         0
+Service Account:  taskpulse
+Node:             aslam/172.20.198.102
+Start Time:       Mon, 28 Dec 2026 05:59:26 +0000
+Labels:           app=taskpulse-api
+                  app.kubernetes.io/component=api
+                  app.kubernetes.io/instance=taskpulse
+                  app.kubernetes.io/name=taskpulse
+                  pod-template-hash=86f4f69477
+Annotations:      checksum/config: d798959982ae18d9a9e744ca531a45b1b2f7c05697e2a54660f5534e605aac34
+                  kubectl.kubernetes.io/restartedAt: 2026-12-28T05:59:26Z
+Status:           Running
+SeccompProfile:   RuntimeDefault
+IP:               10.42.0.58
+IPs:
+  IP:           10.42.0.58
+Controlled By:  ReplicaSet/taskpulse-api-86f4f69477
+Containers:
+  api:
+    Container ID:   containerd://aee26990e52700ff0a52c204ea48c91612c0b5a347f38ffb3732646fa694db57
+    Image:          docker.io/library/taskpulse-api:local
+    Image ID:       sha256:2d60860e7414a8e1ad73f302c94d9e2b60124050b20c76ce64dcd84d554838a5
+    Port:           8000/TCP (http)
+    Host Port:      0/TCP (http)
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       Error
+      Exit Code:    3
+      Started:      Mon, 28 Dec 2026 05:59:30 +0000
+      Finished:     Mon, 28 Dec 2026 05:59:33 +0000
+    Ready:          False
+    Restart Count:  1
+    Limits:
+      cpu:     500m
+      memory:  256Mi
+    Requests:
+      cpu:      100m
+      memory:   128Mi
+    Liveness:   http-get http://:http/healthz delay=10s timeout=3s period=10s successThreshold=1 failureThreshold=3
+    Readiness:  http-get http://:http/readyz delay=5s timeout=3s period=5s successThreshold=1 failureThreshold=3
+    Startup:    http-get http://:http/healthz delay=0s timeout=1s period=3s successThreshold=1 failureThreshold=20
+    Environment Variables from:
+      taskpulse-api-config  ConfigMap  Optional: false
+    Environment:
+      DB_PASSWORD:  <set to the key 'password' in secret 'taskpulse-postgres-secret'>  Optional: false
+    Mounts:         <none>
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:                      <none>
+QoS Class:                    Burstable
+Node-Selectors:               <none>
+Tolerations:                  node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                              node.kubernetes.io/unreachable:NoExecute op=Exists for 300s

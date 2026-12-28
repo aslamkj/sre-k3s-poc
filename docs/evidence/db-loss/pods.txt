@@ -1,0 +1,5 @@
+NAME                                 READY   STATUS    RESTARTS        AGE    IP           NODE    NOMINATED NODE   READINESS GATES
+taskpulse-api-596bbbcb9f-4jtlx       0/1     Running   3 (2m57s ago)   8m5s   10.42.0.52   aslam   <none>           <none>
+taskpulse-api-596bbbcb9f-s5qq8       0/1     Running   2 (2m57s ago)   8m5s   10.42.0.50   aslam   <none>           <none>
+taskpulse-frontend-b5b48d6b5-8hz5w   1/1     Running   2 (2m58s ago)   8m5s   10.42.0.49   aslam   <none>           <none>
+taskpulse-frontend-b5b48d6b5-wrqz9   1/1     Running   2 (2m57s ago)   8m5s   10.42.0.53   aslam   <none>           <none>

@@ -1,0 +1,64 @@
+[
+  {
+    "labels": {
+      "alertname": "PodCrashLooping",
+      "container": "api",
+      "endpoint": "http",
+      "instance": "10.42.0.56:8080",
+      "job": "kube-state-metrics",
+      "namespace": "taskpulse",
+      "pod": "taskpulse-api-86f4f69477-4b5n7",
+      "reason": "CrashLoopBackOff",
+      "service": "taskpulse",
+      "severity": "critical",
+      "uid": "2093ab4b-f16b-4235-a378-fefd419fb576"
+    },
+    "annotations": {
+      "description": "Container api in namespace taskpulse is in CrashLoopBackOff or restarted repeatedly in the last 5m.",
+      "runbook": "docs/runbooks.md#1-pod-crashloopbackoff",
+      "summary": "Pod taskpulse-api-86f4f69477-4b5n7 is crash-looping"
+    },
+    "state": "firing",
+    "activeAt": "2026-12-28T06:00:03.920765106Z",
+    "value": "1e+00"
+  },
+  {
+    "labels": {
+      "alertname": "PodCrashLooping",
+      "container": "api",
+      "endpoint": "http",
+      "instance": "10.42.0.56:8080",
+      "job": "kube-state-metrics",
+      "namespace": "taskpulse",
+      "pod": "taskpulse-api-86f4f69477-4b5n7",
+      "service": "taskpulse",
+      "severity": "critical",
+      "uid": "2093ab4b-f16b-4235-a378-fefd419fb576"
+    },
+    "annotations": {
+      "description": "Container api in namespace taskpulse is in CrashLoopBackOff or restarted repeatedly in the last 5m.",
+      "runbook": "docs/runbooks.md#1-pod-crashloopbackoff",
+      "summary": "Pod taskpulse-api-86f4f69477-4b5n7 is crash-looping"
+    },
+    "state": "pending",
+    "activeAt": "2026-12-28T06:00:18.920765106Z",
+    "value": "2.3586989220355976e+00"
+  },
+  {
+    "labels": {
+      "alertname": "PodNotReadyTooLong",
+      "namespace": "taskpulse",
+      "pod": "taskpulse-api-86f4f69477-4b5n7",
+      "service": "taskpulse",
+      "severity": "warning"
+    },
+    "annotations": {
+      "description": "Pod taskpulse-api-86f4f69477-4b5n7 in namespace taskpulse has remained NotReady for more than 5 minutes.",
+      "runbook": "docs/runbooks.md#2-pod-not-ready",
+      "summary": "Pod taskpulse-api-86f4f69477-4b5n7 not ready for > 5m"
+    },
+    "state": "pending",
+    "activeAt": "2026-12-28T05:59:33.920765106Z",
+    "value": "1e+00"
+  }
+]

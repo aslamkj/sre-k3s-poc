@@ -1,0 +1,168 @@
+name: CD — Build, Push & Deploy to k3s
+
+on:
+  push:
+    branches: [main, "release/**"]
+  workflow_dispatch:
+    inputs:
+      skip_deploy:
+        description: "Build & push images only (skip Helm deploy)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  packages: write
+  security-events: write
+
+env:
+  REGISTRY: ghcr.io
+
+jobs:
+  test-and-lint:
+    name: Verify API & Helm Chart
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r services/api/requirements.txt
+      - run: pytest -v services/api/tests/
+      - uses: azure/setup-helm@v4
+        with:
+          version: "v3.16.3"
+      - run: helm lint charts/taskpulse --set-string postgres.auth.password=ci-lint-placeholder
+
+  build-and-push:
+    name: Build & Push (${{ matrix.service }})
+    needs: test-and-lint
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [api, frontend]
+    outputs:
+      image_tag: ${{ steps.meta.outputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set lower-case image repository
+        id: repo
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          echo "name=${REGISTRY}/${OWNER}/sre-k3s-poc-${{ matrix.service }}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extract Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ steps.repo.outputs.name }}
+          tags: |
+            type=sha,prefix=,format=short
+            type=ref,event=branch
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      - name: Build and push image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./services/${{ matrix.service }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Scan pushed image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "${{ steps.repo.outputs.name }}:latest"
+          format: table
+          exit-code: "0"
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+
+  deploy:
+    name: Deploy to k3s via Helm
+    needs: build-and-push
+    if: ${{ inputs.skip_deploy != true }}
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required deployment secrets
+        id: check
+        env:
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+        run: |
+          if [ -z "$KUBECONFIG_B64" ] || [ -z "$POSTGRES_PASSWORD" ]; then
+            echo "::warning::KUBECONFIG_B64 or POSTGRES_PASSWORD secret not configured; skipping live k3s deploy."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Helm
+        if: steps.check.outputs.configured == 'true'
+        uses: azure/setup-helm@v4
+        with:
+          version: "v3.16.3"
+
+      - name: Configure kubeconfig
+        if: steps.check.outputs.configured == 'true'
+        env:
+          KUBECONFIG_B64: ${{ secrets.KUBECONFIG_B64 }}
+        run: |
+          mkdir -p "$HOME/.kube"
+          echo "$KUBECONFIG_B64" | base64 -d > "$HOME/.kube/config"
+          chmod 600 "$HOME/.kube/config"
+
+      - name: Deploy TaskPulse via Helm
+        if: steps.check.outputs.configured == 'true'
+        env:
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          APP_HOST: ${{ secrets.APP_HOST }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          OWNER=$(echo "${{ github.repository_owner }}" | tr '[:upper:]' '[:lower:]')
+          SHORT_SHA=$(echo "$IMAGE_TAG" | cut -c1-7)
+          HOST="${APP_HOST:-taskpulse.local}"
+
+          helm upgrade --install taskpulse ./charts/taskpulse \
+            --namespace taskpulse \
+            --create-namespace \
+            --atomic \
+            --timeout 5m \
+            --set api.image.repository="${REGISTRY}/${OWNER}/sre-k3s-poc-api" \
+            --set api.image.tag="${SHORT_SHA}" \
+            --set frontend.image.repository="${REGISTRY}/${OWNER}/sre-k3s-poc-frontend" \
+            --set frontend.image.tag="${SHORT_SHA}" \
+            --set "ingress.hosts[0].host=${HOST}" \
+            --set-string postgres.auth.password="${POSTGRES_PASSWORD}"
+
+      - name: Verify rollout and run smoke test
+        if: steps.check.outputs.configured == 'true'
+        run: |
+          kubectl -n taskpulse rollout status deployment/taskpulse-api --timeout=120s
+          kubectl -n taskpulse rollout status deployment/taskpulse-frontend --timeout=120s
+          kubectl -n taskpulse get pods,svc,ingress
+          kubectl -n taskpulse run smoke-test --rm -i --restart=Never --image=curlimages/curl:8.11.1 -- \
+            sh -c "curl -sf http://taskpulse-api:8000/readyz && curl -sf http://taskpulse-frontend:8080/healthz"
+
+      - name: Cleanup kubeconfig
+        if: always()
+        run: rm -f "$HOME/.kube/config"

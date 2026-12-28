@@ -1,0 +1,432 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "streams",
+    "result": [
+      {
+        "stream": {
+          "app": "taskpulse",
+          "component": "api",
+          "container": "api",
+          "detected_level": "ERROR",
+          "filename": "/var/log/pods/taskpulse_taskpulse-api-596bbbcb9f-4jtlx_db71f00a-29f0-43a6-a641-f051f84b0469/api/3.log",
+          "instance": "taskpulse",
+          "job": "taskpulse/taskpulse",
+          "level": "ERROR",
+          "namespace": "taskpulse",
+          "node_name": "aslam",
+          "pod": "taskpulse-api-596bbbcb9f-4jtlx",
+          "service": "taskpulse-api",
+          "service_name": "taskpulse-api",
+          "stream": "stdout"
+        },
+        "values": [
+          [
+            "1798437544097483728",
+            "{\"timestamp\": \"2026-12-28T05:59:04.097295+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.73, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437544097113269",
+            "{\"timestamp\": \"2026-12-28T05:59:04.096801+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437539210541439",
+            "{\"timestamp\": \"2026-12-28T05:58:59.210344+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3014.07, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437539210120164",
+            "{\"timestamp\": \"2026-12-28T05:58:59.209849+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437534206094057",
+            "{\"timestamp\": \"2026-12-28T05:58:54.205907+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3010.04, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437534205608023",
+            "{\"timestamp\": \"2026-12-28T05:58:54.205331+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437529207130828",
+            "{\"timestamp\": \"2026-12-28T05:58:49.206749+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3010.12, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437529206546529",
+            "{\"timestamp\": \"2026-12-28T05:58:49.206258+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437524206160257",
+            "{\"timestamp\": \"2026-12-28T05:58:44.205772+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.13, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437524205556086",
+            "{\"timestamp\": \"2026-12-28T05:58:44.205238+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437519204529173",
+            "{\"timestamp\": \"2026-12-28T05:58:39.204345+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3007.73, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437519204154302",
+            "{\"timestamp\": \"2026-12-28T05:58:39.203868+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437514210013536",
+            "{\"timestamp\": \"2026-12-28T05:58:34.209746+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3013.68, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437514209556145",
+            "{\"timestamp\": \"2026-12-28T05:58:34.209162+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437509286899791",
+            "{\"timestamp\": \"2026-12-28T05:58:29.286715+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3017.94, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437509286519517",
+            "{\"timestamp\": \"2026-12-28T05:58:29.286244+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437504284187664",
+            "{\"timestamp\": \"2026-12-28T05:58:24.283985+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3015.21, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437504283794156",
+            "{\"timestamp\": \"2026-12-28T05:58:24.283484+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437499280449685",
+            "{\"timestamp\": \"2026-12-28T05:58:19.280269+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3011.0, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437499280298237",
+            "{\"timestamp\": \"2026-12-28T05:58:19.279702+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "app": "taskpulse",
+          "component": "api",
+          "container": "api",
+          "detected_level": "ERROR",
+          "filename": "/var/log/pods/taskpulse_taskpulse-api-596bbbcb9f-s5qq8_eaa656a3-bce3-4a9b-ae83-08bd8aeff34d/api/2.log",
+          "instance": "taskpulse",
+          "job": "taskpulse/taskpulse",
+          "level": "ERROR",
+          "namespace": "taskpulse",
+          "node_name": "aslam",
+          "pod": "taskpulse-api-596bbbcb9f-s5qq8",
+          "service": "taskpulse-api",
+          "service_name": "taskpulse-api",
+          "stream": "stdout"
+        },
+        "values": [
+          [
+            "1798437540696072824",
+            "{\"timestamp\": \"2026-12-28T05:59:00.695888+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.53, \"client_ip\": \"127.0.0.1\"}"
+          ],
+          [
+            "1798437540695704667",
+            "{\"timestamp\": \"2026-12-28T05:59:00.695447+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437540205319504",
+            "{\"timestamp\": \"2026-12-28T05:59:00.205088+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.78, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437540204919060",
+            "{\"timestamp\": \"2026-12-28T05:59:00.204531+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437535206052030",
+            "{\"timestamp\": \"2026-12-28T05:58:55.205796+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3010.14, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437535205618668",
+            "{\"timestamp\": \"2026-12-28T05:58:55.205249+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437532655319132",
+            "{\"timestamp\": \"2026-12-28T05:58:52.655090+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3010.34, \"client_ip\": \"127.0.0.1\"}"
+          ],
+          [
+            "1798437532654873416",
+            "{\"timestamp\": \"2026-12-28T05:58:52.654606+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437530206324426",
+            "{\"timestamp\": \"2026-12-28T05:58:50.206074+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3010.46, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437530205913934",
+            "{\"timestamp\": \"2026-12-28T05:58:50.205624+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437525205338968",
+            "{\"timestamp\": \"2026-12-28T05:58:45.205132+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.71, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437525204788104",
+            "{\"timestamp\": \"2026-12-28T05:58:45.204461+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437524612010460",
+            "{\"timestamp\": \"2026-12-28T05:58:44.611728+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3008.86, \"client_ip\": \"127.0.0.1\"}"
+          ],
+          [
+            "1798437524611134133",
+            "{\"timestamp\": \"2026-12-28T05:58:44.610830+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437520203607671",
+            "{\"timestamp\": \"2026-12-28T05:58:40.203418+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3007.88, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437520203232714",
+            "{\"timestamp\": \"2026-12-28T05:58:40.202974+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437516572779689",
+            "{\"timestamp\": \"2026-12-28T05:58:36.572577+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3007.91, \"client_ip\": \"127.0.0.1\"}"
+          ],
+          [
+            "1798437516572426862",
+            "{\"timestamp\": \"2026-12-28T05:58:36.572116+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437515203609235",
+            "{\"timestamp\": \"2026-12-28T05:58:35.203430+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3008.58, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437515203269060",
+            "{\"timestamp\": \"2026-12-28T05:58:35.202975+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437510277167978",
+            "{\"timestamp\": \"2026-12-28T05:58:30.276967+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.07, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437510276727911",
+            "{\"timestamp\": \"2026-12-28T05:58:30.276504+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437508607794441",
+            "{\"timestamp\": \"2026-12-28T05:58:28.607573+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.66, \"client_ip\": \"127.0.0.1\"}"
+          ],
+          [
+            "1798437508607381713",
+            "{\"timestamp\": \"2026-12-28T05:58:28.607101+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437505276795670",
+            "{\"timestamp\": \"2026-12-28T05:58:25.276607+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3008.92, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437505276426667",
+            "{\"timestamp\": \"2026-12-28T05:58:25.276155+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437500567574830",
+            "{\"timestamp\": \"2026-12-28T05:58:20.567335+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.22, \"client_ip\": \"127.0.0.1\"}"
+          ],
+          [
+            "1798437500567165863",
+            "{\"timestamp\": \"2026-12-28T05:58:20.566870+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ],
+          [
+            "1798437500278134571",
+            "{\"timestamp\": \"2026-12-28T05:58:20.277927+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 503, \"duration_ms\": 3009.63, \"client_ip\": \"10.42.0.1\"}"
+          ],
+          [
+            "1798437500277771799",
+            "{\"timestamp\": \"2026-12-28T05:58:20.277402+00:00\", \"level\": \"ERROR\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"Database ping failed\", \"error\": \"connection timeout expired\"}"
+          ]
+        ]
+      }
+    ],
+    "stats": {
+      "summary": {
+        "bytesProcessedPerSecond": 17142006,
+        "linesProcessedPerSecond": 61704,
+        "totalBytesProcessed": 118902,
+        "totalLinesProcessed": 428,
+        "execTime": 0.006936,
+        "queueTime": 0.000387,
+        "subqueries": 0,
+        "totalEntriesReturned": 50,
+        "splits": 0,
+        "shards": 1,
+        "totalPostFilterLines": 428,
+        "totalStructuredMetadataBytesProcessed": 3424
+      },
+      "querier": {
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "queryUsedV2Engine": false,
+          "chunk": {
+            "headChunkBytes": 0,
+            "headChunkLines": 0,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 0,
+            "headChunkStructuredMetadataBytes": 0,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 0,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0,
+          "dataobj": {
+            "prePredicateDecompressedRows": 0,
+            "prePredicateDecompressedBytes": 0,
+            "prePredicateDecompressedStructuredMetadataBytes": 0,
+            "postPredicateRows": 0,
+            "postPredicateDecompressedBytes": 0,
+            "postPredicateStructuredMetadataBytes": 0,
+            "postFilterRows": 0,
+            "pagesScanned": 0,
+            "pagesDownloaded": 0,
+            "pagesDownloadedBytes": 0,
+            "pageBatches": 0,
+            "totalRowsAvailable": 0,
+            "totalPageDownloadTime": 0
+          }
+        }
+      },
+      "ingester": {
+        "totalReached": 1,
+        "totalChunksMatched": 2,
+        "totalBatches": 1,
+        "totalLinesSent": 50,
+        "store": {
+          "totalChunksRef": 0,
+          "totalChunksDownloaded": 0,
+          "chunksDownloadTime": 0,
+          "queryReferencedStructuredMetadata": false,
+          "queryUsedV2Engine": false,
+          "chunk": {
+            "headChunkBytes": 118902,
+            "headChunkLines": 428,
+            "decompressedBytes": 0,
+            "decompressedLines": 0,
+            "compressedBytes": 0,
+            "totalDuplicates": 0,
+            "postFilterLines": 428,
+            "headChunkStructuredMetadataBytes": 3424,
+            "decompressedStructuredMetadataBytes": 0
+          },
+          "chunkRefsFetchTime": 201831,
+          "congestionControlLatency": 0,
+          "pipelineWrapperFilteredLines": 0,
+          "dataobj": {
+            "prePredicateDecompressedRows": 0,
+            "prePredicateDecompressedBytes": 0,
+            "prePredicateDecompressedStructuredMetadataBytes": 0,
+            "postPredicateRows": 0,
+            "postPredicateDecompressedBytes": 0,
+            "postPredicateStructuredMetadataBytes": 0,
+            "postFilterRows": 0,
+            "pagesScanned": 0,
+            "pagesDownloaded": 0,
+            "pagesDownloadedBytes": 0,
+            "pageBatches": 0,
+            "totalRowsAvailable": 0,
+            "totalPageDownloadTime": 0
+          }
+        }
+      },
+      "cache": {
+        "chunk": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "index": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "result": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "statsResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "volumeResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "seriesResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "labelResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        },
+        "instantMetricResult": {
+          "entriesFound": 0,
+          "entriesRequested": 0,
+          "entriesStored": 0,
+          "bytesReceived": 0,
+          "bytesSent": 0,
+          "requests": 0,
+          "downloadTime": 0,
+          "queryLengthServed": 0
+        }
+      },
+      "index": {
+        "totalChunks": 0,
+        "postFilterChunks": 0,
+        "shardsDuration": 0,
+        "usedBloomFilters": false
+      }
+    }
+  }
+}

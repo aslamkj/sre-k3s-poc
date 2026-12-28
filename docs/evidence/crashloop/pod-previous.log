@@ -1,0 +1,57 @@
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+{"timestamp": "2026-12-28T05:50:55.396257+00:00", "level": "WARNING", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-4jtlx", "message": "Database initialization attempt 1/15 failed", "error": "connection timeout expired"}
+{"timestamp": "2026-12-28T05:51:00.406659+00:00", "level": "WARNING", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-4jtlx", "message": "Database initialization attempt 2/15 failed", "error": "connection timeout expired"}
+{"timestamp": "2026-12-28T05:51:02.437574+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-4jtlx", "message": "TaskPulse API initialized successfully (env=production, version=local)"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+{"timestamp": "2026-12-28T05:51:02.545703+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-4jtlx", "message": "HTTP request completed", "method": "GET", "path": "/readyz", "status": 200, "duration_ms": 12.64, "client_ip": "10.42.0.1"}
+{"timestamp": "2026-12-28T05:51:07.456323+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-4jtlx", "message": "HTTP request completed", "method": "GET", "path": "/readyz", "status": 200, "duration_ms": 11.01, "client_ip": "10.42.0.1"}
+{"timestamp": "2026-12-28T05:51:12.456227+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-4jtlx", "message": "HTTP request completed", "method": "GET", "path": "/readyz", "status": 200, "duration_ms": 10.54, "client_ip": "10.42.0.1"}
+{"timestamp": "2026-12-28T05:51:17.455951+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-4jtlx", "message": "HTTP request completed", "method": "GET", "path": "/readyz", "status": 200, "duration_ms": 10.54, "client_ip": "10.42.0.1"}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+{"timestamp": "2026-12-28T05:51:18.795908+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-4jtlx", "message": "Shutting down TaskPulse API"}
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1]
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+{"timestamp": "2026-12-28T05:50:55.343708+00:00", "level": "WARNING", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-s5qq8", "message": "Database initialization attempt 1/15 failed", "error": "connection timeout expired"}
+{"timestamp": "2026-12-28T05:51:00.356044+00:00", "level": "WARNING", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-s5qq8", "message": "Database initialization attempt 2/15 failed", "error": "connection timeout expired"}
+{"timestamp": "2026-12-28T05:51:02.388321+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-s5qq8", "message": "TaskPulse API initialized successfully (env=production, version=local)"}
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+{"timestamp": "2026-12-28T05:51:02.561385+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-s5qq8", "message": "HTTP request completed", "method": "GET", "path": "/readyz", "status": 200, "duration_ms": 12.57, "client_ip": "10.42.0.1"}
+{"timestamp": "2026-12-28T05:51:07.471244+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-s5qq8", "message": "HTTP request completed", "method": "GET", "path": "/readyz", "status": 200, "duration_ms": 10.32, "client_ip": "10.42.0.1"}
+{"timestamp": "2026-12-28T05:51:12.471041+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-s5qq8", "message": "HTTP request completed", "method": "GET", "path": "/readyz", "status": 200, "duration_ms": 9.87, "client_ip": "10.42.0.1"}
+{"timestamp": "2026-12-28T05:51:17.472131+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-s5qq8", "message": "HTTP request completed", "method": "GET", "path": "/readyz", "status": 200, "duration_ms": 10.48, "client_ip": "10.42.0.1"}
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+{"timestamp": "2026-12-28T05:51:18.846838+00:00", "level": "INFO", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-596bbbcb9f-s5qq8", "message": "Shutting down TaskPulse API"}
+INFO:     Application shutdown complete.
+INFO:     Finished server process [1]
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+{"timestamp": "2026-12-28T06:00:15.767908+00:00", "level": "CRITICAL", "logger": "taskpulse.api", "service": "taskpulse-api", "pod": "taskpulse-api-86f4f69477-4b5n7", "message": "Fatal startup configuration error", "error": "Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)"}
+ERROR:    Traceback (most recent call last):
+  File "/app/app.py", line 391, in lifespan
+    _ = build_database_url()
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/app/app.py", line 76, in build_database_url
+    raise ValueError(
+ValueError: Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/site-packages/starlette/routing.py", line 693, in lifespan
+    async with self.lifespan_context(app) as maybe_state:
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 210, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/app.py", line 394, in lifespan
+    raise RuntimeError(f"Startup configuration invalid: {exc}") from exc
+RuntimeError: Startup configuration invalid: Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)
+
+ERROR:    Application startup failed. Exiting.
