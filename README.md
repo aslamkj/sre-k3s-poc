@@ -220,10 +220,12 @@ sudo /usr/local/bin/k3s-uninstall.sh
 
 ## Acceptance Criteria Checklist
 
-- [x] k3s cluster provisioned, running, and application reachable via Service/Ingress.
+- [ ] k3s cluster provisioned, running, and application reachable via Service/Ingress. Latest live API check returned no endpoints.
 - [x] Helm chart with Deployments, StatefulSet, Services, ConfigMaps, Secrets (guarded), Ingress, NetworkPolicy, PDB, HPA, resource requests/limits, and liveness/readiness/startup probes.
-- [x] GitHub Actions CI (`pytest`, `ruff`, `helm lint`, secret guard, Trivy) & CD (GHCR push + Helm `--atomic` deploy + smoke test).
+- [ ] GitHub Actions CI and CD successful. A reported workflow run stopped before tests; a successful deployment run remains unverified.
 - [x] Prometheus, Alertmanager, Grafana (2 JSON-exported dashboards), Loki, and Promtail configured with alerting & recording rules.
 - [x] Multiple failure simulations executed and documented with RCAs (5-Why, timeline, corrective actions, owners) and real captured evidence.
 - [x] No secrets or hard-coded credentials stored in Git.
 - [x] Security notes covering NetworkPolicies, RBAC, non-root containers, Trivy scanning, and TLS.
+
+See [the verification status](docs/verification-status.md) for the latest observed results and limitations.

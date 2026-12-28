@@ -23,3 +23,11 @@ Live simulation results and GitHub Actions deployment results remain unverified.
 The API, Prometheus, Grafana and Loki service health requests all returned ServiceUnavailable with no available endpoints. The latest workload listing also showed PostgreSQL unready. The deployment cannot be marked healthy on this evidence.
 
 The subsequent readiness check found the k3s node Ready, but no ready API, frontend, PostgreSQL, Prometheus or Grafana replicas. Loki had one of two containers ready. No cluster configuration was changed during verification.
+
+## Latest live check
+
+The latest workload listing showed API 0/2 and PostgreSQL 0/1 ready. The frontend deployment reported 2/2, while its listed pods showed Completed. Grafana and Prometheus pods showed Completed, and Loki showed Error. All four API, Prometheus, Grafana and Loki health requests returned ServiceUnavailable with no endpoints.
+
+Earlier responses supplied by the candidate showed healthy monitoring endpoints. The later check did not reproduce those responses. The latest result is therefore **not ready**. A successful GitHub Actions deployment has not been verified.
+
+The two dashboard JSON files and six observability YAML files parsed successfully. This confirms syntax only and does not establish live integration.
