@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskPulse — SRE Operations Board</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo-dot"></div>
+        <div>
+          <h1>TaskPulse</h1>
+          <p class="subtitle">k3s Microservice &amp; Observability PoC</p>
+        </div>
+      </div>
+      <div class="status-group">
+        <span id="api-badge" class="badge badge-pending">API: checking…</span>
+        <span id="db-badge" class="badge badge-pending">DB: checking…</span>
+        <span id="pod-badge" class="badge badge-neutral">Pod: —</span>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="card stat-card">
+        <span class="stat-label">Total Tasks</span>
+        <strong id="stat-total">—</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Open</span>
+        <strong id="stat-open" class="text-amber">—</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">Done</span>
+        <strong id="stat-done" class="text-green">—</strong>
+      </div>
+      <div class="card stat-card">
+        <span class="stat-label">API Latency</span>
+        <strong id="stat-latency">—</strong>
+      </div>
+    </section>
+
+    <main class="main-grid">
+      <section class="card">
+        <h2>Create Task</h2>
+        <form id="task-form" class="task-form">
+          <input id="task-title" type="text" placeholder="e.g., Validate Loki retention policy" maxlength="200" required />
+          <div class="form-row">
+            <select id="task-priority" aria-label="Priority">
+              <option value="high">High priority</option>
+              <option value="medium" selected>Medium priority</option>
+              <option value="low">Low priority</option>
+            </select>
+            <input id="task-owner" type="text" placeholder="Owner (e.g., sre-team)" maxlength="100" value="sre-team" />
+            <button type="submit" class="btn-primary">Add Task</button>
+          </div>
+        </form>
+        <p id="form-feedback" class="feedback" role="status"></p>
+      </section>
+
+      <section class="card">
+        <div class="list-header">
+          <h2>Active Queue</h2>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="open">Open</button>
+            <button class="filter-btn" data-filter="done">Done</button>
+            <button id="refresh-btn" class="btn-ghost" title="Refresh">↻</button>
+          </div>
+        </div>
+        <div id="task-list" class="task-list">
+          <p class="empty-state">Loading tasks…</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="version-info">Version: —</span>
+      <span>Observability: Prometheus · Grafana · Loki · Promtail</span>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

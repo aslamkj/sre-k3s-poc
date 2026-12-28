@@ -1,0 +1,126 @@
+nameOverride: ""
+fullnameOverride: ""
+
+global:
+  environment: production
+
+imagePullSecrets: []
+
+api:
+  replicaCount: 2
+  image:
+    repository: ghcr.io/aslamkj/sre-k3s-poc-api
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  port: 8000
+  logLevel: INFO
+  dbConnectTimeout: "3"
+  dbInitMaxRetries: "15"
+  dbInitRetryDelay: "2"
+  # Optional explicit DATABASE_URL override (leave empty for normal ConfigMap+Secret wiring)
+  databaseUrlOverride: ""
+  service:
+    type: ClusterIP
+    port: 8000
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  autoscaling:
+    enabled: false
+    minReplicas: 2
+    maxReplicas: 5
+    targetCPUUtilizationPercentage: 70
+  podDisruptionBudget:
+    enabled: true
+    minAvailable: 1
+
+frontend:
+  replicaCount: 2
+  image:
+    repository: ghcr.io/aslamkj/sre-k3s-poc-frontend
+    tag: "latest"
+    pullPolicy: IfNotPresent
+  port: 8080
+  service:
+    type: ClusterIP
+    port: 8080
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+postgres:
+  enabled: true
+  image:
+    repository: postgres
+    tag: "16-alpine"
+    pullPolicy: IfNotPresent
+  port: 5432
+  auth:
+    database: taskpulse
+    username: taskpulse_user
+    # NEVER commit real passwords here. Pass via --set-string postgres.auth.password=...
+    # or reference a pre-created Kubernetes Secret via existingSecret.
+    password: ""
+    existingSecret: ""
+    secretPasswordKey: password
+  persistence:
+    enabled: true
+    storageClass: ""
+    size: 2Gi
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+ingress:
+  enabled: true
+  className: traefik
+  annotations: {}
+  hosts:
+    - host: taskpulse.local
+      paths:
+        - path: /api
+          pathType: Prefix
+          backend: api
+        - path: /
+          pathType: Prefix
+          backend: frontend
+  tls: []
+
+networkPolicy:
+  enabled: true
+
+serviceMonitor:
+  enabled: true
+  interval: 15s
+  scrapeTimeout: 10s
+  labels:
+    release: monitoring
+
+serviceAccount:
+  create: true
+  name: ""
+  automountServiceAccountToken: false
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop:
+      - ALL

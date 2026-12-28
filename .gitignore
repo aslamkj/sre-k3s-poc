@@ -1,0 +1,26 @@
+# Secrets and local environment files
+.env
+.env.local
+*.secret
+kubeconfig
+kubeconfig*
+*.kubeconfig
+secrets.yaml
+values-secrets.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Helm packages & tmp
+*.tgz
+tmp/

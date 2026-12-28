@@ -1,0 +1,46 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: taskpulse-recording-rules
+  namespace: monitoring
+  labels:
+    release: monitoring
+    app.kubernetes.io/part-of: taskpulse
+spec:
+  groups:
+    - name: taskpulse.recording
+      interval: 15s
+      rules:
+        - record: taskpulse:http_requests:rate5m
+          expr: sum(rate(taskpulse_http_requests_total[5m]))
+
+        - record: taskpulse:http_requests_by_status:rate5m
+          expr: sum by (status) (rate(taskpulse_http_requests_total[5m]))
+
+        - record: taskpulse:http_error_ratio:rate5m
+          expr: |
+            (
+              sum(rate(taskpulse_http_requests_total{status=~"5.."}[5m]))
+              or vector(0)
+            )
+            /
+            clamp_min(sum(rate(taskpulse_http_requests_total[5m])), 0.001)
+
+        - record: taskpulse:http_latency_seconds:p95_5m
+          expr: |
+            histogram_quantile(
+              0.95,
+              sum by (le) (rate(taskpulse_http_request_duration_seconds_bucket[5m]))
+            )
+
+        - record: namespace:container_cpu_usage_seconds:sum_rate5m
+          expr: |
+            sum by (namespace) (
+              rate(container_cpu_usage_seconds_total{container!=""}[5m])
+            )
+
+        - record: namespace:container_memory_working_set_bytes:sum
+          expr: |
+            sum by (namespace) (
+              container_memory_working_set_bytes{container!=""}
+            )

@@ -1,0 +1,154 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: taskpulse-alerts
+  namespace: monitoring
+  labels:
+    release: monitoring
+    app.kubernetes.io/part-of: taskpulse
+spec:
+  groups:
+    - name: taskpulse.pod-health
+      interval: 15s
+      rules:
+        - alert: PodCrashLooping
+          expr: |
+            max_over_time(kube_pod_container_status_waiting_reason{namespace="taskpulse",reason="CrashLoopBackOff"}[5m]) == 1
+            or increase(kube_pod_container_status_restarts_total{namespace="taskpulse"}[5m]) >= 2
+          for: 30s
+          labels:
+            severity: critical
+            service: taskpulse
+          annotations:
+            summary: "Pod {{ $labels.pod }} is crash-looping"
+            description: "Container {{ $labels.container }} in namespace {{ $labels.namespace }} is in CrashLoopBackOff or restarted repeatedly in the last 5m."
+            runbook: "docs/runbooks.md#1-pod-crashloopbackoff"
+
+        - alert: PodNotReadyTooLong
+          expr: |
+            sum by (namespace, pod) (
+              kube_pod_status_ready{namespace="taskpulse",condition="false"} == 1
+            ) > 0
+          for: 5m
+          labels:
+            severity: warning
+            service: taskpulse
+          annotations:
+            summary: "Pod {{ $labels.pod }} not ready for > 5m"
+            description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has remained NotReady for more than 5 minutes."
+            runbook: "docs/runbooks.md#2-pod-not-ready"
+
+        - alert: PodHighCPUUsage
+          expr: |
+            (
+              sum by (namespace, pod, container) (
+                rate(container_cpu_usage_seconds_total{namespace="taskpulse",container!=""}[2m])
+              )
+              /
+              sum by (namespace, pod, container) (
+                kube_pod_container_resource_limits{namespace="taskpulse",resource="cpu"}
+              )
+            ) > 0.80
+          for: 1m
+          labels:
+            severity: warning
+            service: taskpulse
+          annotations:
+            summary: "High CPU usage on {{ $labels.pod }}/{{ $labels.container }}"
+            description: "CPU usage is above 80% of container limit (current: {{ $value | humanizePercentage }})."
+            runbook: "docs/runbooks.md#5-high-cpu-or-memory"
+
+        - alert: PodHighMemoryUsage
+          expr: |
+            (
+              sum by (namespace, pod, container) (
+                container_memory_working_set_bytes{namespace="taskpulse",container!=""}
+              )
+              /
+              sum by (namespace, pod, container) (
+                kube_pod_container_resource_limits{namespace="taskpulse",resource="memory"}
+              )
+            ) > 0.85
+          for: 1m
+          labels:
+            severity: warning
+            service: taskpulse
+          annotations:
+            summary: "High memory usage on {{ $labels.pod }}/{{ $labels.container }}"
+            description: "Memory usage is above 85% of container limit (current: {{ $value | humanizePercentage }})."
+            runbook: "docs/runbooks.md#5-high-cpu-or-memory"
+
+    - name: taskpulse.service-slo
+      interval: 15s
+      rules:
+        - alert: TaskPulseAPIDown
+          expr: up{job=~".*taskpulse-api.*"} == 0
+          for: 1m
+          labels:
+            severity: critical
+            service: taskpulse-api
+          annotations:
+            summary: "TaskPulse API target {{ $labels.instance }} is down"
+            description: "Prometheus failed to scrape /metrics on {{ $labels.instance }} for 1 minute."
+            runbook: "docs/runbooks.md#3-rollback--redeploy"
+
+        - alert: TaskPulseDatabaseUnreachable
+          expr: |
+            max by (pod) (taskpulse_db_up) == 0
+            or kube_statefulset_status_replicas_ready{namespace="taskpulse",statefulset="taskpulse-postgres"} == 0
+          for: 30s
+          labels:
+            severity: critical
+            service: taskpulse-api
+          annotations:
+            summary: "TaskPulse API cannot reach PostgreSQL ({{ $labels.pod }})"
+            description: "Metric taskpulse_db_up reported 0 on pod {{ $labels.pod }}. Check NetworkPolicies and Postgres StatefulSet."
+            runbook: "docs/runbooks.md#4-database-connectivity-loss"
+
+        - alert: TaskPulseHighErrorRate
+          expr: taskpulse:http_error_ratio:rate5m > 0.05
+          for: 1m
+          labels:
+            severity: warning
+            service: taskpulse-api
+          annotations:
+            summary: "High HTTP 5xx error rate on TaskPulse API"
+            description: "5xx error ratio exceeded 5% over the last 5 minutes (current: {{ $value | humanizePercentage }})."
+            runbook: "docs/runbooks.md#4-database-connectivity-loss"
+
+        - alert: TaskPulseHighLatencyP95
+          expr: taskpulse:http_latency_seconds:p95_5m > 0.5
+          for: 2m
+          labels:
+            severity: warning
+            service: taskpulse-api
+          annotations:
+            summary: "High p95 latency on TaskPulse API"
+            description: "95th percentile latency exceeded 500ms (current: {{ $value | humanizeDuration }})."
+            runbook: "docs/runbooks.md#5-high-cpu-or-memory"
+
+    - name: taskpulse.infra-and-logging
+      interval: 30s
+      rules:
+        - alert: NodeHighDiskUsage
+          expr: |
+            (1 - (node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"})) > 0.85
+          for: 5m
+          labels:
+            severity: warning
+            component: infrastructure
+          annotations:
+            summary: "Node disk usage above 85% on {{ $labels.instance }} ({{ $labels.mountpoint }})"
+            description: "Filesystem usage is {{ $value | humanizePercentage }} on {{ $labels.mountpoint }}."
+            runbook: "docs/runbooks.md#6-disk-pressure--log-flood"
+
+        - alert: LokiHighLogIngestionRate
+          expr: sum(rate(loki_distributor_lines_received_total[2m])) > 500
+          for: 1m
+          labels:
+            severity: warning
+            component: logging
+          annotations:
+            summary: "High Loki log ingestion rate detected"
+            description: "Loki is receiving {{ $value | printf \"%.1f\" }} lines/sec (>500 lines/s threshold). Investigate possible log flood."
+            runbook: "docs/runbooks.md#6-disk-pressure--log-flood"

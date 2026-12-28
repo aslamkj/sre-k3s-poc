@@ -1,0 +1,15 @@
+TaskPulse has been deployed to namespace '{{ .Release.Namespace }}'.
+
+1. Access via Ingress (if configured with host DNS or /etc/hosts):
+{{- range .Values.ingress.hosts }}
+   http://{{ .host }}
+{{- end }}
+
+2. Or access via kubectl port-forward:
+   kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "taskpulse.fullname" . }}-frontend 8080:{{ .Values.frontend.service.port }}
+   kubectl -n {{ .Release.Namespace }} port-forward svc/{{ include "taskpulse.fullname" . }}-api 8000:{{ .Values.api.service.port }}
+
+3. Check rollout & pod health:
+   kubectl -n {{ .Release.Namespace }} get pods,svc,ingress,networkpolicy
+   curl -sf http://localhost:8000/readyz
+   curl -sf http://localhost:8000/metrics | head -n 20

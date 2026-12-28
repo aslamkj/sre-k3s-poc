@@ -1,0 +1,14 @@
+apiVersion: v2
+name: taskpulse
+description: Helm chart for TaskPulse SRE PoC (FastAPI + Nginx + PostgreSQL) on k3s
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - sre
+  - k3s
+  - fastapi
+  - postgresql
+  - prometheus
+maintainers:
+  - name: Aslam K J

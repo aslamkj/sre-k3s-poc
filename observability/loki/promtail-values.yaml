@@ -1,0 +1,35 @@
+# Promtail DaemonSet configuration shipping k3s pod logs to Loki
+config:
+  clients:
+    - url: http://loki.monitoring.svc.cluster.local:3100/loki/api/v1/push
+      tenant_id: ""
+  snippets:
+    pipelineStages:
+      - cri: {}
+      - json:
+          expressions:
+            level: level
+            service: service
+            status: status
+            msg: message
+            error: error
+      - labels:
+          level:
+          service:
+    extraScrapeConfigs: |
+      # Standard kubernetes_pods job is configured automatically by the chart.
+      # Labels extracted above let operators query in Loki with:
+      #   {namespace="taskpulse", service="taskpulse-api", level="ERROR"}
+
+serviceMonitor:
+  enabled: true
+  labels:
+    release: monitoring
+
+resources:
+  requests:
+    cpu: 25m
+    memory: 64Mi
+  limits:
+    cpu: 200m
+    memory: 192Mi

@@ -1,0 +1,110 @@
+# Tuned kube-prometheus-stack Helm values for single-node k3s (4 vCPU, 4GB+ RAM)
+fullnameOverride: monitoring
+
+defaultRules:
+  create: true
+
+# Single-node k3s disables separate etcd/controller-manager/scheduler/proxy metrics endpoints by default
+kubeControllerManager:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    retentionSize: 5GB
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    # Pick up ServiceMonitors and PrometheusRules across all namespaces
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 1000m
+        memory: 1Gi
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 25m
+        memory: 64Mi
+      limits:
+        cpu: 200m
+        memory: 128Mi
+  config:
+    global:
+      resolve_timeout: 5m
+    route:
+      group_by: ["alertname", "namespace", "severity"]
+      group_wait: 10s
+      group_interval: 1m
+      repeat_interval: 1h
+      receiver: "null-logger"
+      routes:
+        - match:
+            severity: critical
+          receiver: "critical-placeholder"
+    receivers:
+      - name: "null-logger"
+      - name: "critical-placeholder"
+        # Replace with Slack/PagerDuty/Webhook URL stored in a Kubernetes Secret in production
+        # webhook_configs:
+        #   - url: "https://hooks.example.com/alerts"
+        #     send_resolved: true
+
+grafana:
+  enabled: true
+  # Admin password is supplied at deploy time via --set-string grafana.adminPassword=...
+  adminUser: admin
+  defaultDashboardsTimezone: utc
+  persistence:
+    enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 384Mi
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: ALL
+    datasources:
+      enabled: true
+  additionalDataSources:
+    - name: Loki
+      type: loki
+      uid: loki
+      access: proxy
+      url: http://loki.monitoring.svc.cluster.local:3100
+      isDefault: false
+      jsonData:
+        maxLines: 1000
+
+nodeExporter:
+  enabled: true
+
+kubeStateMetrics:
+  enabled: true
+
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+    limits:
+      cpu: 300m
+      memory: 256Mi

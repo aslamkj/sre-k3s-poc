@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "taskpulse.fullname" . }}-api
+  labels:
+    {{- include "taskpulse.labels" . | nindent 4 }}
+    {{- include "taskpulse.selectorLabels" (merge (dict "component" "api") .) | nindent 4 }}
+spec:
+  type: {{ .Values.api.service.type }}
+  ports:
+    - name: http
+      port: {{ .Values.api.service.port }}
+      targetPort: http
+      protocol: TCP
+  selector:
+    {{- include "taskpulse.selectorLabels" (merge (dict "component" "api") .) | nindent 4 }}
