@@ -4,7 +4,7 @@
 
 On December 28, 2026, the API test suite reported **7 passed** with one Starlette/AnyIO deprecation warning. The tests cover health and readiness responses, metrics, task CRUD, database-error responses, and database URL validation. The suite uses a mocked repository for API tests.
 
-The run used Windows, Python 3.14, existing system packages, and `psycopg` 3.3.11 in a temporary environment. Installation of the full pinned requirements did not complete, so this result does not establish compatibility with the exact dependency versions in `services/api/requirements.txt`.
+The first run used Windows Python 3.14 and `psycopg` 3.3.11. A subsequent run on Ubuntu Python 3.12.3 installed the exact requirements from `services/api/requirements.txt` in a disposable environment and again reported **7 passed, 1 deprecation warning**. The API tests use a mocked repository and do not establish live database connectivity.
 
 ## Submission evidence
 
@@ -21,3 +21,5 @@ Live simulation results and GitHub Actions deployment results remain unverified.
 ## Follow-up endpoint check
 
 The API, Prometheus, Grafana and Loki service health requests all returned ServiceUnavailable with no available endpoints. The latest workload listing also showed PostgreSQL unready. The deployment cannot be marked healthy on this evidence.
+
+The subsequent readiness check found the k3s node Ready, but no ready API, frontend, PostgreSQL, Prometheus or Grafana replicas. Loki had one of two containers ready. No cluster configuration was changed during verification.
