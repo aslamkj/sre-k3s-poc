@@ -3,11 +3,12 @@
 | Field | Value |
 | :--- | :--- |
 | **Incident ID** | `INC-2026-002` (Simulated Failure Drill) |
-| **Date** | December 28, 2026 |
-| **Severity** | SEV-1 (`PodNotReadyTooLong` — `warning`; full write/read API outage) |
+| **Date** | December 31, 2026 (re-verified with ServiceMonitor fix; initial drill Dec 28, 2026) |
+| **Severity** | SEV-1 (`TaskPulseDatabaseUnreachable` — `critical`) |
 | **Service Affected** | `taskpulse-postgres` & `taskpulse-api` (`taskpulse` namespace) |
 | **User-Facing Impact** | All `/api/tasks` and `/readyz` requests returned **HTTP `503`** (`connection timeout expired` after ~3s). Both API replicas moved to `0/1 Running` (`NotReady`). |
-| **Alert Observed** | `PodNotReadyTooLong` **`firing`** (`activeAt: 2026-12-28T05:53:03Z` — **18s** after injection, firing after `for: 5m` at ~`05:58:04Z`) + `KubePodNotReady`, `KubeDeploymentReplicasMismatch`, `KubePdbNotEnoughHealthyPods` (`pending`). |
+| **Alert Observed** | **`TaskPulseDatabaseUnreachable` `firing`** (`11:58:12Z`, **TTD = 93s**; initial Dec 28 drill also fired `PodNotReadyTooLong`!). |
+| **Time to Recovery (MTTR)** | **16 seconds** (`11:58:12Z` → `11:58:28Z` full recovery). |
 | **Evidence Folder** | [`docs/evidence/db-loss/`](evidence/db-loss/) |
 
 ---
@@ -109,8 +110,8 @@ taskpulse-frontend-b5b48d6b5-wrqz9   1/1     Running   2 (2m57s ago)   8m5s   10
 
 | # | Action | Owner | Target Date | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | Switch `taskpulse-api` scraping from `ServiceMonitor` to a **`PodMonitor`** (or add a dedicated metrics port/Service with `publishNotReadyAddresses: true`) and confirm `taskpulse_db_up` appears in Prometheus `activeTargets` even when `/readyz` returns `503`. | Observability | Dec 30, 2026 | In Progress |
-| 2 | Add a **fast DB-down alert** using `kube_statefulset_status_replicas_ready{statefulset="taskpulse-postgres"} == 0` (`for: 30s`, `severity: critical`) so Postgres scale-to-0 / crash pages immediately independent of app scraping. | Aslam K J | Jan 2, 2027 | Open |
+| 1 | Add `taskpulse.selectorLabels` to `charts/taskpulse/templates/api-service.yaml` (and frontend/postgres Services) so `ServiceMonitor/taskpulse-api` matches and scrapes `/metrics`. Verified live: both API pods report `health=up` and `taskpulse_db_up=1` in Prometheus. | Observability | Dec 28, 2026 | **Done** |
+| 2 | Add a **fast DB-down alert** condition (`kube_statefulset_status_replicas_ready{namespace="taskpulse",statefulset="taskpulse-postgres"} == 0`) alongside `taskpulse_db_up == 0` in `observability/prometheus/alerts.yaml` (`for: 30s`, `severity: critical`) so Postgres scale-to-0 / crash pages immediately even if unready pods leave Service Endpoints. | Aslam K J | Dec 28, 2026 | **Done** |
 | 3 | Add **Loki ruler / log-based alerting** for spikes in `{namespace="taskpulse", level="ERROR"} |= "Database ping failed"`. | Observability | Jan 8, 2027 | Open |
 | 4 | For production, deploy HA PostgreSQL (e.g., **CloudNativePG** primary + standby replica) with automated backups (`pg_dump` CronJob / Velero). | Platform SRE | Jan 18, 2027 | Open |
 | 5 | Document `kubectl -n taskpulse get networkpolicy` check as Step 1 of the DB Connectivity Loss runbook (already added to [`docs/runbooks.md`](runbooks.md#4-database-connectivity-loss)). | Aslam K J | Dec 28, 2026 | **Done** |

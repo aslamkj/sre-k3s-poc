@@ -3,12 +3,12 @@
 | Field | Value |
 | :--- | :--- |
 | **Incident ID** | `INC-2026-001` (Simulated Failure Drill) |
-| **Date** | December 28, 2026 |
+| **Date** | December 31, 2026 (re-verified; initial drill Dec 28, 2026) |
 | **Severity** | SEV-2 (`PodCrashLooping` — `critical`) |
 | **Service Affected** | `taskpulse-api` (`taskpulse` namespace) |
-| **User-Facing Impact** | **None** — `RollingUpdate` (`maxUnavailable: 0, maxSurge: 1`) kept both existing healthy replicas (`4jtlx`, `s5qq8`) serving traffic while the faulty surge pod (`4b5n7`) crash-looped. |
-| **Time to Detection (TTD)** | **84 seconds** (`05:59:25Z` injection → `06:00:49Z` Prometheus `PodCrashLooping` firing) |
-| **Time to Recovery (MTTR)** | **14 seconds** after ConfigMap fix (`06:00:49Z` → `06:01:03Z` full rollout) |
+| **User-Facing Impact** | **None** — `RollingUpdate` (`maxUnavailable: 0, maxSurge: 1`) kept both existing healthy replicas (`bqgtk`, `ldz5f`) serving traffic while the faulty surge pod (`p9pvm`) crash-looped. |
+| **Time to Detection (TTD)** | **63 seconds** (`11:58:31Z` injection → `11:59:34Z` Prometheus `PodCrashLooping` firing; Dec 28 run: 84s) |
+| **Time to Recovery (MTTR)** | **14 seconds** after ConfigMap fix (`11:59:34Z` → `11:59:48Z` full rollout) |
 | **Evidence Folder** | [`docs/evidence/crashloop/`](evidence/crashloop/) |
 
 ---

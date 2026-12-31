@@ -81,19 +81,26 @@ sre-k3s-poc/
 ├── scripts/
 │   ├── setup-k3s.sh                # Provision k3s, Helm, jq on Ubuntu 22.04/24.04
 │   ├── deploy-all.sh               # Deploy observability stack + dashboards + TaskPulse
+│   ├── seed-traffic.sh             # Seed realistic SRE tasks & HTTP traffic for live metrics
+│   ├── build-complete-pdf.py       # Generate complete PDF guide with every source file & diagram
 │   └── teardown.sh                 # Remove Helm releases and namespaces
 ├── tests/
+│   ├── verify-observability.sh     # Live check: Prometheus targets/rules, Loki, Grafana
+│   ├── run-all-simulations.sh      # Run traffic seeding + all 4 failure drills end-to-end
 │   ├── simulate-crashloop.sh       # Scenario 1: Corrupt DATABASE_URL -> CrashLoopBackOff
 │   ├── simulate-db-loss.sh         # Scenario 2: NetworkPolicy + DB outage -> 503 & alert
-│   ├── simulate-cpu-stress.sh      # Scenario 3: Bounded CPU stress job
-│   └── simulate-log-flood.sh       # Scenario 4: Log burst to test Loki ingestion
+│   ├── simulate-cpu-stress.sh      # Scenario 3: Bounded CPU stress job -> PodHighCPUUsage
+│   └── simulate-log-flood.sh       # Scenario 4: Log burst (5,000 JSON lines) for Loki validation
 ├── docs/
+│   ├── data-queries.md             # Copy-paste PromQL, LogQL & PostgreSQL SQL queries
 │   ├── rca-001-crashloopbackoff.md # 5-Why RCA + timeline + live evidence
 │   ├── rca-002-db-connectivity-loss.md
 │   ├── runbooks.md                 # Common incident playbooks
 │   ├── security-notes.md           # Secrets, RBAC, NetworkPolicy, Trivy, TLS notes
 │   ├── design-notes.md             # Pre-start confirmation & architectural rationale
 │   ├── presentation-outline.md     # 15-minute demo script
+│   ├── verification-status.md      # Live cluster verification log
+│   ├── TaskPulse-SRE-Complete-Guide.pdf # Full guide + SVG diagram + every line of code
 │   └── evidence/                   # Raw Prometheus/Loki/kubectl outputs from live drills
 ├── docker-compose.yml              # Optional local Compose dev stack
 └── .env.example                    # Template for local env vars (no real secrets)
@@ -168,7 +175,22 @@ sum by (pod) (rate({namespace="taskpulse"}[1m]))
 
 ---
 
+## Data Queries (PromQL · LogQL · PostgreSQL SQL)
+
+See [docs/data-queries.md](docs/data-queries.md) for copy-paste queries across Prometheus, Loki, and PostgreSQL. Populate fresh live data anytime with:
+
+```bash
+./scripts/seed-traffic.sh
+```
+
 ## Running Failure Simulations
+
+Run **all 4 scenarios** + traffic seeding in one command, or run each individually:
+
+```bash
+# Seed data + run all 4 failure drills and print consolidated summaries
+./tests/run-all-simulations.sh
+```
 
 Each script injects a controlled failure, records timestamps & time-to-detection (TTD), saves Prometheus alerts and Loki logs under `docs/evidence/`, and cleanly restores the cluster:
 
@@ -179,13 +201,20 @@ Each script injects a controlled failure, records timestamps & time-to-detection
 # Scenario 2: Database Connectivity Loss (NetworkPolicy + DB scale-down)
 ./tests/simulate-db-loss.sh --auto-restore
 
-# Scenario 3: CPU Stress Job (bounded 180s)
-./tests/simulate-cpu-stress.sh
-# Clean up early: ./tests/simulate-cpu-stress.sh --restore
+# Scenario 3: CPU Stress Job (bounded 180s -> PodHighCPUUsage)
+./tests/simulate-cpu-stress.sh --auto-restore
 
 # Scenario 4: Log Flood (5,000 JSON lines for Loki validation)
-./tests/simulate-log-flood.sh
-# Clean up: ./tests/simulate-log-flood.sh --restore
+./tests/simulate-log-flood.sh --auto-restore
+```
+
+## Complete PDF Guide (Every Source File + Connection Diagram)
+
+Generate the full PDF guide containing the inline SVG architecture diagram, end-to-end connection matrix, data flows, PromQL/LogQL/SQL queries, live simulation evidence, RCAs, runbooks, and every source file with syntax highlighting:
+
+```bash
+python scripts/build-complete-pdf.py
+# Output: docs/TaskPulse-SRE-Complete-Guide.pdf
 ```
 
 RCAs and postmortems (5-Why methodology, timeline, corrective actions, owners):

@@ -8,86 +8,170 @@
           "app": "taskpulse",
           "component": "api",
           "container": "api",
+          "detected_level": "CRITICAL",
+          "filename": "/var/log/pods/taskpulse_taskpulse-api-796d69b9d8-p9pvm_0d3129d3-6298-4880-8082-8183743e2c5f/api/0.log",
+          "instance": "taskpulse",
+          "job": "taskpulse/taskpulse",
+          "level": "CRITICAL",
+          "namespace": "taskpulse",
+          "node_name": "aslam",
+          "pod": "taskpulse-api-796d69b9d8-p9pvm",
+          "service": "taskpulse-api",
+          "service_name": "taskpulse-api",
+          "stream": "stdout"
+        },
+        "values": [
+          [
+            "1798718317001061093",
+            "{\"timestamp\": \"2026-12-31T11:58:37.000804+00:00\", \"level\": \"CRITICAL\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-796d69b9d8-p9pvm\", \"message\": \"Fatal startup configuration error\", \"error\": \"Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)\"}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "app": "taskpulse",
+          "component": "api",
+          "container": "api",
+          "detected_level": "CRITICAL",
+          "filename": "/var/log/pods/taskpulse_taskpulse-api-796d69b9d8-p9pvm_0d3129d3-6298-4880-8082-8183743e2c5f/api/1.log",
+          "instance": "taskpulse",
+          "job": "taskpulse/taskpulse",
+          "level": "CRITICAL",
+          "namespace": "taskpulse",
+          "node_name": "aslam",
+          "pod": "taskpulse-api-796d69b9d8-p9pvm",
+          "service": "taskpulse-api",
+          "service_name": "taskpulse-api",
+          "stream": "stdout"
+        },
+        "values": [
+          [
+            "1798718320480550368",
+            "{\"timestamp\": \"2026-12-31T11:58:40.480247+00:00\", \"level\": \"CRITICAL\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-796d69b9d8-p9pvm\", \"message\": \"Fatal startup configuration error\", \"error\": \"Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)\"}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "app": "taskpulse",
+          "component": "api",
+          "container": "api",
+          "detected_level": "CRITICAL",
+          "filename": "/var/log/pods/taskpulse_taskpulse-api-796d69b9d8-p9pvm_0d3129d3-6298-4880-8082-8183743e2c5f/api/2.log",
+          "instance": "taskpulse",
+          "job": "taskpulse/taskpulse",
+          "level": "CRITICAL",
+          "namespace": "taskpulse",
+          "node_name": "aslam",
+          "pod": "taskpulse-api-796d69b9d8-p9pvm",
+          "service": "taskpulse-api",
+          "service_name": "taskpulse-api",
+          "stream": "stdout"
+        },
+        "values": [
+          [
+            "1798718337301156089",
+            "{\"timestamp\": \"2026-12-31T11:58:57.300882+00:00\", \"level\": \"CRITICAL\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-796d69b9d8-p9pvm\", \"message\": \"Fatal startup configuration error\", \"error\": \"Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)\"}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "app": "taskpulse",
+          "component": "api",
+          "container": "api",
+          "detected_level": "CRITICAL",
+          "filename": "/var/log/pods/taskpulse_taskpulse-api-796d69b9d8-p9pvm_0d3129d3-6298-4880-8082-8183743e2c5f/api/3.log",
+          "instance": "taskpulse",
+          "job": "taskpulse/taskpulse",
+          "level": "CRITICAL",
+          "namespace": "taskpulse",
+          "node_name": "aslam",
+          "pod": "taskpulse-api-796d69b9d8-p9pvm",
+          "service": "taskpulse-api",
+          "service_name": "taskpulse-api",
+          "stream": "stdout"
+        },
+        "values": [
+          [
+            "1798718366582993499",
+            "{\"timestamp\": \"2026-12-31T11:59:26.582685+00:00\", \"level\": \"CRITICAL\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-796d69b9d8-p9pvm\", \"message\": \"Fatal startup configuration error\", \"error\": \"Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)\"}"
+          ]
+        ]
+      },
+      {
+        "stream": {
+          "app": "taskpulse",
+          "component": "api",
+          "container": "api",
           "detected_level": "INFO",
-          "filename": "/var/log/pods/taskpulse_taskpulse-api-596bbbcb9f-s5qq8_eaa656a3-bce3-4a9b-ae83-08bd8aeff34d/api/2.log",
+          "filename": "/var/log/pods/taskpulse_taskpulse-api-6cf556b86b-bqgtk_cae245e5-539e-46f2-bd9f-483f406c7a19/api/1.log",
           "instance": "taskpulse",
           "job": "taskpulse/taskpulse",
           "level": "INFO",
           "namespace": "taskpulse",
           "node_name": "aslam",
-          "pod": "taskpulse-api-596bbbcb9f-s5qq8",
+          "pod": "taskpulse-api-6cf556b86b-bqgtk",
           "service": "taskpulse-api",
           "service_name": "taskpulse-api",
           "stream": "stdout"
         },
         "values": [
           [
-            "1798437646856101851",
-            "{\"timestamp\": \"2026-12-28T06:00:46.855746+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.48, \"client_ip\": \"10.42.0.1\"}"
+            "1798718372409771599",
+            "{\"timestamp\": \"2026-12-31T11:59:32.409484+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.98, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437641853627867",
-            "{\"timestamp\": \"2026-12-28T06:00:41.853287+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.67, \"client_ip\": \"10.42.0.1\"}"
+            "1798718367411655780",
+            "{\"timestamp\": \"2026-12-31T11:59:27.411351+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 13.73, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437636856342999",
-            "{\"timestamp\": \"2026-12-28T06:00:36.856002+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.79, \"client_ip\": \"10.42.0.1\"}"
+            "1798718363217086590",
+            "{\"timestamp\": \"2026-12-31T11:59:23.216642+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.05, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437631931773756",
-            "{\"timestamp\": \"2026-12-28T06:00:31.931447+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.63, \"client_ip\": \"10.42.0.1\"}"
+            "1798718358216758905",
+            "{\"timestamp\": \"2026-12-31T11:59:18.216153+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.15, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437626932752653",
-            "{\"timestamp\": \"2026-12-28T06:00:26.932463+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.18, \"client_ip\": \"10.42.0.1\"}"
+            "1798718353216857225",
+            "{\"timestamp\": \"2026-12-31T11:59:13.216574+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.59, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437621932402302",
-            "{\"timestamp\": \"2026-12-28T06:00:21.932115+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.24, \"client_ip\": \"10.42.0.1\"}"
+            "1798718348289824564",
+            "{\"timestamp\": \"2026-12-31T11:59:08.289427+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/api/info\", \"status\": 200, \"duration_ms\": 13.1, \"client_ip\": \"10.42.0.71\"}"
           ],
           [
-            "1798437616934182337",
-            "{\"timestamp\": \"2026-12-28T06:00:16.933815+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.62, \"client_ip\": \"10.42.0.1\"}"
+            "1798718348216423886",
+            "{\"timestamp\": \"2026-12-31T11:59:08.216099+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.92, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437611932333775",
-            "{\"timestamp\": \"2026-12-28T06:00:11.932030+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.03, \"client_ip\": \"10.42.0.1\"}"
+            "1798718343216651930",
+            "{\"timestamp\": \"2026-12-31T11:59:03.216342+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.62, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437606931738518",
-            "{\"timestamp\": \"2026-12-28T06:00:06.931358+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.2, \"client_ip\": \"10.42.0.1\"}"
+            "1798718338217365803",
+            "{\"timestamp\": \"2026-12-31T11:58:58.217007+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.4, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437602015719178",
-            "{\"timestamp\": \"2026-12-28T06:00:02.015415+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.01, \"client_ip\": \"10.42.0.1\"}"
+            "1798718334012335661",
+            "{\"timestamp\": \"2026-12-31T11:58:54.011895+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 17.24, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437597015721359",
-            "{\"timestamp\": \"2026-12-28T05:59:57.015352+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.96, \"client_ip\": \"10.42.0.1\"}"
+            "1798718329008721971",
+            "{\"timestamp\": \"2026-12-31T11:58:49.008206+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 13.56, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437592015805479",
-            "{\"timestamp\": \"2026-12-28T05:59:52.015513+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.94, \"client_ip\": \"10.42.0.1\"}"
+            "1798718324009179943",
+            "{\"timestamp\": \"2026-12-31T11:58:44.008659+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 14.63, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437587017625406",
-            "{\"timestamp\": \"2026-12-28T05:59:47.017256+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.87, \"client_ip\": \"10.42.0.1\"}"
+            "1798718319009820400",
+            "{\"timestamp\": \"2026-12-31T11:58:39.009376+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 14.77, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437582017341519",
-            "{\"timestamp\": \"2026-12-28T05:59:42.016886+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.23, \"client_ip\": \"10.42.0.1\"}"
-          ],
-          [
-            "1798437577016128692",
-            "{\"timestamp\": \"2026-12-28T05:59:37.015806+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.05, \"client_ip\": \"10.42.0.1\"}"
-          ],
-          [
-            "1798437572097779484",
-            "{\"timestamp\": \"2026-12-28T05:59:32.097467+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.58, \"client_ip\": \"10.42.0.1\"}"
-          ],
-          [
-            "1798437567098495759",
-            "{\"timestamp\": \"2026-12-28T05:59:27.098060+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-s5qq8\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.02, \"client_ip\": \"10.42.0.1\"}"
+            "1798718314005120598",
+            "{\"timestamp\": \"2026-12-31T11:58:34.004820+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-bqgtk\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.67, \"client_ip\": \"10.42.0.1\"}"
           ]
         ]
       },
@@ -97,195 +181,103 @@
           "component": "api",
           "container": "api",
           "detected_level": "INFO",
-          "filename": "/var/log/pods/taskpulse_taskpulse-api-596bbbcb9f-4jtlx_db71f00a-29f0-43a6-a641-f051f84b0469/api/3.log",
+          "filename": "/var/log/pods/taskpulse_taskpulse-api-6cf556b86b-ldz5f_d4198aab-65bc-47c6-8d1f-7e4ec827a059/api/1.log",
           "instance": "taskpulse",
           "job": "taskpulse/taskpulse",
           "level": "INFO",
           "namespace": "taskpulse",
           "node_name": "aslam",
-          "pod": "taskpulse-api-596bbbcb9f-4jtlx",
+          "pod": "taskpulse-api-6cf556b86b-ldz5f",
           "service": "taskpulse-api",
           "service_name": "taskpulse-api",
           "stream": "stdout"
         },
         "values": [
           [
-            "1798437643858210611",
-            "{\"timestamp\": \"2026-12-28T06:00:43.857625+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.56, \"client_ip\": \"10.42.0.1\"}"
+            "1798718368361802263",
+            "{\"timestamp\": \"2026-12-31T11:59:28.361514+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.02, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437638857983628",
-            "{\"timestamp\": \"2026-12-28T06:00:38.857393+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.43, \"client_ip\": \"10.42.0.1\"}"
+            "1798718368065934217",
+            "{\"timestamp\": \"2026-12-31T11:59:28.065541+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/api/info\", \"status\": 200, \"duration_ms\": 13.55, \"client_ip\": \"10.42.0.71\"}"
           ],
           [
-            "1798437633856014547",
-            "{\"timestamp\": \"2026-12-28T06:00:33.855564+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.32, \"client_ip\": \"10.42.0.1\"}"
+            "1798718364169496119",
+            "{\"timestamp\": \"2026-12-31T11:59:24.169080+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.8, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437628936249746",
-            "{\"timestamp\": \"2026-12-28T06:00:28.935722+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.17, \"client_ip\": \"10.42.0.1\"}"
+            "1798718359169492240",
+            "{\"timestamp\": \"2026-12-31T11:59:19.169185+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.89, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437623935521905",
-            "{\"timestamp\": \"2026-12-28T06:00:23.935248+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.72, \"client_ip\": \"10.42.0.1\"}"
+            "1798718358598495089",
+            "{\"timestamp\": \"2026-12-31T11:59:18.598182+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/api/info\", \"status\": 200, \"duration_ms\": 11.21, \"client_ip\": \"10.42.0.71\"}"
           ],
           [
-            "1798437618935119041",
-            "{\"timestamp\": \"2026-12-28T06:00:18.934803+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.87, \"client_ip\": \"10.42.0.1\"}"
+            "1798718354169142808",
+            "{\"timestamp\": \"2026-12-31T11:59:14.168783+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.73, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437613935229030",
-            "{\"timestamp\": \"2026-12-28T06:00:13.934790+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.38, \"client_ip\": \"10.42.0.1\"}"
+            "1798718349171660442",
+            "{\"timestamp\": \"2026-12-31T11:59:09.171213+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.82, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437608935163909",
-            "{\"timestamp\": \"2026-12-28T06:00:08.934794+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.89, \"client_ip\": \"10.42.0.1\"}"
+            "1798718344171990697",
+            "{\"timestamp\": \"2026-12-31T11:59:04.171530+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 13.19, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437603935770847",
-            "{\"timestamp\": \"2026-12-28T06:00:03.935488+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.98, \"client_ip\": \"10.42.0.1\"}"
+            "1798718339170811880",
+            "{\"timestamp\": \"2026-12-31T11:58:59.170581+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.79, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437599018917949",
-            "{\"timestamp\": \"2026-12-28T05:59:59.018204+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.95, \"client_ip\": \"10.42.0.1\"}"
+            "1798718338045164195",
+            "{\"timestamp\": \"2026-12-31T11:58:58.044733+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/api/info\", \"status\": 200, \"duration_ms\": 11.1, \"client_ip\": \"10.42.0.71\"}"
           ],
           [
-            "1798437594019105527",
-            "{\"timestamp\": \"2026-12-28T05:59:54.018758+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.74, \"client_ip\": \"10.42.0.1\"}"
+            "1798718334961442767",
+            "{\"timestamp\": \"2026-12-31T11:58:54.961041+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.89, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437589018122479",
-            "{\"timestamp\": \"2026-12-28T05:59:49.017802+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.57, \"client_ip\": \"10.42.0.1\"}"
+            "1798718329973491987",
+            "{\"timestamp\": \"2026-12-31T11:58:49.973097+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 25.73, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437584018504447",
-            "{\"timestamp\": \"2026-12-28T05:59:44.018191+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.51, \"client_ip\": \"10.42.0.1\"}"
+            "1798718328554399522",
+            "{\"timestamp\": \"2026-12-31T11:58:48.554150+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/api/info\", \"status\": 200, \"duration_ms\": 14.31, \"client_ip\": \"10.42.0.71\"}"
           ],
           [
-            "1798437579020636060",
-            "{\"timestamp\": \"2026-12-28T05:59:39.020274+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 12.25, \"client_ip\": \"10.42.0.1\"}"
+            "1798718324961117997",
+            "{\"timestamp\": \"2026-12-31T11:58:44.960816+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 13.16, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437574018855162",
-            "{\"timestamp\": \"2026-12-28T05:59:34.018572+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 11.44, \"client_ip\": \"10.42.0.1\"}"
+            "1798718319964985529",
+            "{\"timestamp\": \"2026-12-31T11:58:39.964648+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 17.03, \"client_ip\": \"10.42.0.1\"}"
           ],
           [
-            "1798437569100044213",
-            "{\"timestamp\": \"2026-12-28T05:59:29.099652+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-596bbbcb9f-4jtlx\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.8, \"client_ip\": \"10.42.0.1\"}"
-          ]
-        ]
-      },
-      {
-        "stream": {
-          "app": "taskpulse",
-          "component": "api",
-          "container": "api",
-          "detected_level": "CRITICAL",
-          "filename": "/var/log/pods/taskpulse_taskpulse-api-86f4f69477-4b5n7_2093ab4b-f16b-4235-a378-fefd419fb576/api/3.log",
-          "instance": "taskpulse",
-          "job": "taskpulse/taskpulse",
-          "level": "CRITICAL",
-          "namespace": "taskpulse",
-          "node_name": "aslam",
-          "pod": "taskpulse-api-86f4f69477-4b5n7",
-          "service": "taskpulse-api",
-          "service_name": "taskpulse-api",
-          "stream": "stdout"
-        },
-        "values": [
+            "1798718318258438146",
+            "{\"timestamp\": \"2026-12-31T11:58:38.258061+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/api/info\", \"status\": 200, \"duration_ms\": 11.35, \"client_ip\": \"10.42.0.71\"}"
+          ],
           [
-            "1798437615768197692",
-            "{\"timestamp\": \"2026-12-28T06:00:15.767908+00:00\", \"level\": \"CRITICAL\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-86f4f69477-4b5n7\", \"message\": \"Fatal startup configuration error\", \"error\": \"Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)\"}"
-          ]
-        ]
-      },
-      {
-        "stream": {
-          "app": "taskpulse",
-          "component": "api",
-          "container": "api",
-          "detected_level": "CRITICAL",
-          "filename": "/var/log/pods/taskpulse_taskpulse-api-86f4f69477-4b5n7_2093ab4b-f16b-4235-a378-fefd419fb576/api/2.log",
-          "instance": "taskpulse",
-          "job": "taskpulse/taskpulse",
-          "level": "CRITICAL",
-          "namespace": "taskpulse",
-          "node_name": "aslam",
-          "pod": "taskpulse-api-86f4f69477-4b5n7",
-          "service": "taskpulse-api",
-          "service_name": "taskpulse-api",
-          "stream": "stdout"
-        },
-        "values": [
-          [
-            "1798437587893365597",
-            "{\"timestamp\": \"2026-12-28T05:59:47.893071+00:00\", \"level\": \"CRITICAL\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-86f4f69477-4b5n7\", \"message\": \"Fatal startup configuration error\", \"error\": \"Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)\"}"
-          ]
-        ]
-      },
-      {
-        "stream": {
-          "app": "taskpulse",
-          "component": "api",
-          "container": "api",
-          "detected_level": "CRITICAL",
-          "filename": "/var/log/pods/taskpulse_taskpulse-api-86f4f69477-4b5n7_2093ab4b-f16b-4235-a378-fefd419fb576/api/1.log",
-          "instance": "taskpulse",
-          "job": "taskpulse/taskpulse",
-          "level": "CRITICAL",
-          "namespace": "taskpulse",
-          "node_name": "aslam",
-          "pod": "taskpulse-api-86f4f69477-4b5n7",
-          "service": "taskpulse-api",
-          "service_name": "taskpulse-api",
-          "stream": "stdout"
-        },
-        "values": [
-          [
-            "1798437573149787055",
-            "{\"timestamp\": \"2026-12-28T05:59:33.149557+00:00\", \"level\": \"CRITICAL\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-86f4f69477-4b5n7\", \"message\": \"Fatal startup configuration error\", \"error\": \"Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)\"}"
-          ]
-        ]
-      },
-      {
-        "stream": {
-          "app": "taskpulse",
-          "component": "api",
-          "container": "api",
-          "detected_level": "CRITICAL",
-          "filename": "/var/log/pods/taskpulse_taskpulse-api-86f4f69477-4b5n7_2093ab4b-f16b-4235-a378-fefd419fb576/api/0.log",
-          "instance": "taskpulse",
-          "job": "taskpulse/taskpulse",
-          "level": "CRITICAL",
-          "namespace": "taskpulse",
-          "node_name": "aslam",
-          "pod": "taskpulse-api-86f4f69477-4b5n7",
-          "service": "taskpulse-api",
-          "service_name": "taskpulse-api",
-          "stream": "stdout"
-        },
-        "values": [
-          [
-            "1798437569802712121",
-            "{\"timestamp\": \"2026-12-28T05:59:29.802517+00:00\", \"level\": \"CRITICAL\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-86f4f69477-4b5n7\", \"message\": \"Fatal startup configuration error\", \"error\": \"Invalid DATABASE_URL scheme or host: 'corrupt-scheme://invalid-startup-config' (expected postgresql://user:pass@host:port/db)\"}"
+            "1798718314958676711",
+            "{\"timestamp\": \"2026-12-31T11:58:34.958421+00:00\", \"level\": \"INFO\", \"logger\": \"taskpulse.api\", \"service\": \"taskpulse-api\", \"pod\": \"taskpulse-api-6cf556b86b-ldz5f\", \"message\": \"HTTP request completed\", \"method\": \"GET\", \"path\": \"/readyz\", \"status\": 200, \"duration_ms\": 10.99, \"client_ip\": \"10.42.0.1\"}"
           ]
         ]
       }
     ],
     "stats": {
       "summary": {
-        "bytesProcessedPerSecond": 646203,
-        "linesProcessedPerSecond": 2072,
-        "totalBytesProcessed": 11536,
-        "totalLinesProcessed": 37,
-        "execTime": 0.017852,
-        "queueTime": 0.000841,
+        "bytesProcessedPerSecond": 591960,
+        "linesProcessedPerSecond": 1893,
+        "totalBytesProcessed": 10940,
+        "totalLinesProcessed": 35,
+        "execTime": 0.018481,
+        "queueTime": 0.000736,
         "subqueries": 0,
-        "totalEntriesReturned": 37,
-        "splits": 2,
-        "shards": 2,
-        "totalPostFilterLines": 37,
-        "totalStructuredMetadataBytesProcessed": 296
+        "totalEntriesReturned": 35,
+        "splits": 0,
+        "shards": 1,
+        "totalPostFilterLines": 35,
+        "totalStructuredMetadataBytesProcessed": 280
       },
       "querier": {
         "store": {
@@ -326,10 +318,10 @@
         }
       },
       "ingester": {
-        "totalReached": 2,
-        "totalChunksMatched": 8,
-        "totalBatches": 4,
-        "totalLinesSent": 37,
+        "totalReached": 1,
+        "totalChunksMatched": 6,
+        "totalBatches": 2,
+        "totalLinesSent": 35,
         "store": {
           "totalChunksRef": 0,
           "totalChunksDownloaded": 0,
@@ -337,17 +329,17 @@
           "queryReferencedStructuredMetadata": false,
           "queryUsedV2Engine": false,
           "chunk": {
-            "headChunkBytes": 11536,
-            "headChunkLines": 37,
+            "headChunkBytes": 10940,
+            "headChunkLines": 35,
             "decompressedBytes": 0,
             "decompressedLines": 0,
             "compressedBytes": 0,
             "totalDuplicates": 0,
-            "postFilterLines": 37,
-            "headChunkStructuredMetadataBytes": 296,
+            "postFilterLines": 35,
+            "headChunkStructuredMetadataBytes": 280,
             "decompressedStructuredMetadataBytes": 0
           },
-          "chunkRefsFetchTime": 434117,
+          "chunkRefsFetchTime": 284501,
           "congestionControlLatency": 0,
           "pipelineWrapperFilteredLines": 0,
           "dataobj": {

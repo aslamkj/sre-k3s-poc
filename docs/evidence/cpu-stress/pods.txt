@@ -1,0 +1,2 @@
+NAME                     READY   STATUS    RESTARTS   AGE   IP           NODE    NOMINATED NODE   READINESS GATES
+cpu-stress-drill-8xf8h   1/1     Running   0          5s    10.42.0.81   aslam   <none>           <none>

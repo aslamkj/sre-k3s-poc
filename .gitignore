@@ -24,3 +24,8 @@ Thumbs.db
 # Helm packages & tmp
 *.tgz
 tmp/
+
+# Generated local PDFs / study guides (keep local, do not push)
+*.pdf
+output/
+docs/*.html
