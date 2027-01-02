@@ -21,11 +21,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Helm packages & tmp
+# Helm packages, local outputs & simulation captures
 *.tgz
 tmp/
-
-# Generated local PDFs / study guides (keep local, do not push)
 *.pdf
 output/
-docs/*.html
+evidence/

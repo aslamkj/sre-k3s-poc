@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Failure Scenario 4: Excess Logging / Log Flood for Loki validation
 # Emits 5,000 structured JSON log lines, verifies Promtail->Loki ingestion and
-# ingestion rate metrics, saves evidence under docs/evidence/log-flood/, and cleans up.
+# ingestion rate metrics, saves output under evidence/log-flood/, and cleans up.
 # Usage:
 #   ./tests/simulate-log-flood.sh --auto-restore
 #   ./tests/simulate-log-flood.sh --hold
@@ -15,7 +15,7 @@ export KUBECONFIG="${KUBECONFIG:-/etc/rancher/k3s/k3s.yaml}"
 APP_NS="taskpulse"
 MON_NS="monitoring"
 POD_NAME="log-flood-drill"
-EVIDENCE_DIR="${ROOT_DIR}/docs/evidence/log-flood"
+EVIDENCE_DIR="${EVIDENCE_DIR:-${ROOT_DIR}/evidence/log-flood}"
 mkdir -p "${EVIDENCE_DIR}"
 
 MODE="${1:-auto}"

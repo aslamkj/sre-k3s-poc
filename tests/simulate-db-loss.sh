@@ -15,7 +15,7 @@ export KUBECONFIG="${KUBECONFIG:-/etc/rancher/k3s/k3s.yaml}"
 APP_NS="taskpulse"
 MON_NS="monitoring"
 DENY_POLICY="deny-all-to-postgres-drill"
-EVIDENCE_DIR="${ROOT_DIR}/docs/evidence/db-loss"
+EVIDENCE_DIR="${EVIDENCE_DIR:-${ROOT_DIR}/evidence/db-loss}"
 mkdir -p "${EVIDENCE_DIR}"
 
 MODE="${1:-auto}"

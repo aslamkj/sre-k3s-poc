@@ -28,7 +28,8 @@ bash "${ROOT_DIR}/tests/simulate-log-flood.sh" --auto-restore
 
 echo ""
 echo "=== CONSOLIDATED EVIDENCE SUMMARIES ==="
-for s in "${ROOT_DIR}"/docs/evidence/*/summary.json; do
+EVIDENCE_ROOT="${EVIDENCE_ROOT:-${ROOT_DIR}/evidence}"
+for s in "${EVIDENCE_ROOT}"/*/summary.json; do
   echo "--- ${s#${ROOT_DIR}/} ---"
   cat "${s}"
   echo ""

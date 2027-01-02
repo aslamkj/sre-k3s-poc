@@ -15,7 +15,7 @@ export KUBECONFIG="${KUBECONFIG:-/etc/rancher/k3s/k3s.yaml}"
 APP_NS="taskpulse"
 MON_NS="monitoring"
 JOB_NAME="cpu-stress-drill"
-EVIDENCE_DIR="${ROOT_DIR}/docs/evidence/cpu-stress"
+EVIDENCE_DIR="${EVIDENCE_DIR:-${ROOT_DIR}/evidence/cpu-stress}"
 mkdir -p "${EVIDENCE_DIR}"
 
 MODE="${1:-auto}"

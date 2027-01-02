@@ -15,7 +15,7 @@ APP_NS="taskpulse"
 MON_NS="monitoring"
 CM_NAME="taskpulse-api-config"
 DEPLOY_NAME="taskpulse-api"
-EVIDENCE_DIR="${ROOT_DIR}/docs/evidence/crashloop"
+EVIDENCE_DIR="${EVIDENCE_DIR:-${ROOT_DIR}/evidence/crashloop}"
 mkdir -p "${EVIDENCE_DIR}"
 
 MODE="${1:-auto}" # auto | hold | --restore | --auto-restore
