@@ -1,9 +1,0 @@
-{
-  "scenario": "crashloopbackoff",
-  "injected_at": "2026-12-31T11:58:31Z",
-  "crashloop_observed_at": "2026-12-31T11:58:44Z",
-  "alert_name": "PodCrashLooping",
-  "alert_state": "firing",
-  "alert_fired_at": "2026-12-31T11:59:34Z",
-  "ttd_seconds": 63
-}

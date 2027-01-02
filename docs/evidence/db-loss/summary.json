@@ -1,8 +1,0 @@
-{
-  "scenario": "database-connectivity-loss",
-  "injected_at": "2026-12-31T11:56:39Z",
-  "alert_name": "TaskPulseDatabaseUnreachable",
-  "alert_state": "firing",
-  "alert_fired_at": "2026-12-31T11:58:12Z",
-  "ttd_seconds": 93
-}

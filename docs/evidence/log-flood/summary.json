@@ -1,7 +1,0 @@
-{
-  "scenario": "log-flood",
-  "injected_at": "2026-12-31T12:02:48Z",
-  "emitted_lines": 5000,
-  "loki_ingested_lines_5m": 5000,
-  "loki_ingestion_rate_lps": 0
-}

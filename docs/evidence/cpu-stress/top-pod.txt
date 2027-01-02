@@ -1,2 +1,0 @@
-NAME                     CPU(cores)   MEMORY(bytes)   
-cpu-stress-drill-8xf8h   211m         0Mi             
